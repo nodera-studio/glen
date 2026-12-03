@@ -1087,7 +1087,7 @@ dependencies = [
 [[package]]
 name = "omp-rpc"
 version = "0.1.0"
-source = "git+https://github.com/can1357/oh-my-pi?tag=v18.14.0#31147f9d1a76608549821c3759f8487b4d66c72d"
+source = "git+https://github.com/can1357/oh-my-pi?tag=v19.4.2#fc690c544c205744005b58e890d0592726500290"
 dependencies = [
  "libc",
  "serde",

@@ -89,7 +89,7 @@ fn run() -> io::Result<u8> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let version = knob("FAKE_OMP_VERSION")
         .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| "18.14.0".into());
+        .unwrap_or_else(|| "19.4.2".into());
     if args == ["--version"] {
         println!("omp/{version}");
         return Ok(0);

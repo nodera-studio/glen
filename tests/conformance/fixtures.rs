@@ -294,7 +294,7 @@ fn entries_form_a_valid_tree() {
             last_ts = ts.to_owned();
             if e["type"] != "future_kind" {
                 assert_eq!(
-                    e["runtime"]["version"], TESTED_OMP,
+                    e["runtime"]["version"], FIXTURE_OMP,
                     "{rel}: {eid} carries runtime"
                 );
             }
@@ -630,7 +630,7 @@ fn fake_omp_reports_a_version_and_rejects_everything_else() {
     };
     let out = run(&["--version"], &[]);
     assert!(out.status.success());
-    assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "omp/18.14.0");
+    assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "omp/19.4.2");
     let out = run(&["--version"], &[("FAKE_OMP_VERSION", "1.2.3")]);
     assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "omp/1.2.3");
     let out = run(&["--mode", "rpc"], &[]);

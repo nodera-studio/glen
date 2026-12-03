@@ -119,8 +119,8 @@ fn doctor_success() {
     );
     assert!(o.status.success(), "{o:?}");
     let v = json(&o);
-    assert_eq!(v["data"]["omp"]["version"], "18.14.0");
-    assert_eq!(v["data"]["omp"]["tested_version"], "18.14.0");
+    assert_eq!(v["data"]["omp"]["version"], "19.4.2");
+    assert_eq!(v["data"]["omp"]["tested_version"], "19.4.2");
     assert_eq!(
         v["data"]["paths"]["sessions_dir"],
         home.join(".omp/agent/sessions").to_str().unwrap()
@@ -140,7 +140,7 @@ fn doctor_success() {
 fn untested_version() {
     let o = glen(
         &["doctor"],
-        &[("GLEN_OMP_BIN", &fake()), ("FAKE_OMP_VERSION", "18.99.0")],
+        &[("GLEN_OMP_BIN", &fake()), ("FAKE_OMP_VERSION", "19.99.0")],
     );
     assert!(o.status.success());
     assert!(
@@ -153,7 +153,7 @@ fn untested_version() {
     let v = json(&o);
     let check = &v["data"]["checks"][1];
     assert_eq!(check["status"], "warn");
-    assert_eq!(check["value"], "18.99.0");
+    assert_eq!(check["value"], "19.99.0");
     assert_eq!(check["detail"], "untested");
 }
 #[test]

@@ -1,6 +1,6 @@
 #!/bin/sh
 if [ "$1" = "--version" ]; then
-    echo "omp/${FAKE_OMP_VERSION:-18.14.0}"
+    echo "omp/${FAKE_OMP_VERSION:-19.4.2}"
 else
     echo "fake-omp: unsupported invocation" >&2
     exit 64

@@ -135,6 +135,8 @@ pub(crate) fn exec_until(
                     .call(&SetModel30(SetModelCommand {
                         provider: args.provider.clone(),
                         model_id: args.model_id.clone(),
+                        thinking_level: None,
+                        role: None,
                     }))
                     .map_err(rpc_error)?;
                 if let Some(applied) = applied {
