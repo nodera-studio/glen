@@ -2130,6 +2130,10 @@ fn ac_v2_105_omp_surface_fails_on_each_deviation_of_omp() {
 }
 
 fn clone_dir() -> Option<PathBuf> {
+    if let Some(root) = std::env::var_os("GLEN_OMP_SOURCE") {
+        let p = PathBuf::from(root);
+        return p.is_dir().then(|| fs::canonicalize(p).unwrap());
+    }
     let p = repo_root().join("../metis/references/oh-my-pi");
     p.is_dir().then(|| fs::canonicalize(p).unwrap())
 }
@@ -2199,16 +2203,26 @@ fn ac_v2_105_omp_source_facts_pass_against_the_reference_clone_read_only() {
             .collect()
     };
     let before = snapshot(&clone);
-    let status_before =
-        try_output(Command::new("git").args(["-C", &s(&clone), "status", "--porcelain"])).ok();
-    let (ok, text) = run_test_binary("omp_source_facts", &[]);
+    let is_git = clone.join(".git").exists();
+    let status_before = is_git
+        .then(|| {
+            try_output(Command::new("git").args(["-C", &s(&clone), "status", "--porcelain"])).ok()
+        })
+        .flatten();
+    let (ok, text) = run_test_binary(
+        "omp_source_facts",
+        &[("GLEN_OMP_SOURCE", Some(clone.as_os_str()))],
+    );
     assert_ran_and_passed("omp_source_facts", ok, &text);
     assert!(
         before == snapshot(&clone),
         "omp_source_facts changed the omp reference clone"
     );
-    let status_after =
-        try_output(Command::new("git").args(["-C", &s(&clone), "status", "--porcelain"])).ok();
+    let status_after = is_git
+        .then(|| {
+            try_output(Command::new("git").args(["-C", &s(&clone), "status", "--porcelain"])).ok()
+        })
+        .flatten();
     assert_eq!(
         status_before.map(|o| o.stdout),
         status_after.map(|o| o.stdout),

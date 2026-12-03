@@ -10,7 +10,7 @@ envelope for agents.
 
 ## Install
 
-macOS and Linux. glen supports omp 18.14.0 to 18.16.0 (tested against 18.14.0, declared in
+macOS and Linux. glen supports omp 18.14.0 to 19.4.2 (tested against 19.4.2, declared in
 `src/omp/compat.json`); `glen doctor` warns when your omp is outside that range.
 
 ### Script

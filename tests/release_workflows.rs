@@ -410,30 +410,30 @@ fn omp_latest_summary_names_version_outcomes_and_bump_candidate() -> Result {
     // The bump signal is the omp_version row, whatever the JSON layout.
     let untested = r#"{
       "ok": true,
-      "data": {"checks": [{"name": "omp_version", "status": "warn", "value": "18.17.0", "detail": "untested"}]},
-      "warnings": [{"code": "omp_version_untested", "message": "omp 18.17.0 is untested"}]
+      "data": {"checks": [{"name": "omp_version", "status": "warn", "value": "19.5.0", "detail": "untested"}]},
+      "warnings": [{"code": "omp_version_untested", "message": "omp 19.5.0 is untested"}]
     }"#;
     // An unparseable version shares the warning code but is no bump candidate.
     let unparseable = r#"{"ok":true,"data":{"checks":[{"name":"omp_version","status":"warn","value":"unprobed","detail":"cannot parse omp --version output"}]},"warnings":[{"code":"omp_version_untested","message":"cannot parse omp --version output \"x\"; treating this omp as untested"}]}"#;
-    let in_range = r#"{"ok":true,"data":{"checks":[{"name":"omp_version","status":"ok","value":"18.14.0","detail":""}]}}"#;
+    let in_range = r#"{"ok":true,"data":{"checks":[{"name":"omp_version","status":"ok","value":"19.4.2","detail":""}]}}"#;
     let ok = ["success"; 4];
     for (version, outcomes, doctor, want, absent) in [
         (
-            "18.17.0",
+            "19.5.0",
             ok,
             Some(untested),
             vec![
-                "omp version: 18.17.0",
-                "bump candidate: omp 18.17.0",
-                "max_tested 18.16.0",
+                "omp version: 19.5.0",
+                "bump candidate: omp 19.5.0",
+                "max_tested 19.4.2",
             ],
             vec!["FAILED", "no bump needed"],
         ),
         (
-            "18.14.0",
+            "19.4.2",
             ok,
             Some(in_range),
-            vec!["omp version: 18.14.0", "in range, no bump needed"],
+            vec!["omp version: 19.4.2", "in range, no bump needed"],
             vec!["FAILED", "bump candidate"],
         ),
         (

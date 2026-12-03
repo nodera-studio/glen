@@ -99,7 +99,7 @@ fn ac015_untested_omp_version_warns_but_succeeds() {
     let out = sb
         .glen(["doctor"])
         .fake_omp()
-        .env("FAKE_OMP_VERSION", "18.99.0")
+        .env("FAKE_OMP_VERSION", "19.99.0")
         .run();
     let env = out.ok_envelope();
     out.assert_stderr_empty();
@@ -110,7 +110,7 @@ fn ac015_untested_omp_version_warns_but_succeeds() {
         .filter_map(|w| w["code"].as_str())
         .collect();
     assert!(codes.contains(&"omp_version_untested"), "{}", out.ctx());
-    assert_eq!(env["data"]["omp"]["version"], Value::from("18.99.0"));
+    assert_eq!(env["data"]["omp"]["version"], Value::from("19.99.0"));
     assert_eq!(
         env["data"]["omp"]["tested_version"],
         Value::from(TESTED_OMP)
@@ -120,7 +120,7 @@ fn ac015_untested_omp_version_warns_but_succeeds() {
     let human = sb
         .glen(["doctor", "--human"])
         .fake_omp()
-        .env("FAKE_OMP_VERSION", "18.99.0")
+        .env("FAKE_OMP_VERSION", "19.99.0")
         .run();
     human.assert_exit(0);
     assert!(human.err().contains("warning"), "{}", human.ctx());
@@ -231,8 +231,8 @@ fn a12_version_parsing_accepts_bare_and_prefixed_forms() {
     let sb = Sandbox::new();
     let tools = sb.dir("tools");
     for (name, body) in [
-        ("bare", "echo 18.14.0"),
-        ("multiline", "echo omp/18.14.0\necho second line"),
+        ("bare", "echo 19.4.2"),
+        ("multiline", "echo omp/19.4.2\necho second line"),
     ] {
         let script = write_script(&tools, name, body);
         let out = sb.glen(["doctor"]).env("GLEN_OMP_BIN", &script).run();

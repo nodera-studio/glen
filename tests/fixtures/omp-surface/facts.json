@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "omp": "18.14.0",
+  "omp": "19.4.2",
   "facts": [
     {
       "id": "rpc.cmd.negotiate_protocol",
@@ -64,28 +64,28 @@
     },
     {
       "id": "cli.flag.no_ui",
-      "file": "packages/coding-agent/src/cli/args.ts",
-      "contains": "arg === \"--no-ui\""
+      "file": "packages/coding-agent/src/cli/flag-tables.ts",
+      "contains": "\"--no-ui\": \"noUi\""
     },
     {
       "id": "cli.flag.no_session",
-      "file": "packages/coding-agent/src/cli/args.ts",
-      "contains": "arg === \"--no-session\""
+      "file": "packages/coding-agent/src/cli/flag-tables.ts",
+      "contains": "\"--no-session\": \"noSession\""
     },
     {
       "id": "cli.flag.no_extensions",
-      "file": "packages/coding-agent/src/cli/args.ts",
-      "contains": "arg === \"--no-extensions\""
+      "file": "packages/coding-agent/src/cli/flag-tables.ts",
+      "contains": "\"--no-extensions\": \"noExtensions\""
     },
     {
       "id": "cli.flag.no_skills",
-      "file": "packages/coding-agent/src/cli/args.ts",
-      "contains": "arg === \"--no-skills\""
+      "file": "packages/coding-agent/src/cli/flag-tables.ts",
+      "contains": "\"--no-skills\": \"noSkills\""
     },
     {
       "id": "cli.flag.no_rules",
-      "file": "packages/coding-agent/src/cli/args.ts",
-      "contains": "arg === \"--no-rules\""
+      "file": "packages/coding-agent/src/cli/flag-tables.ts",
+      "contains": "\"--no-rules\": \"noRules\""
     },
     {
       "id": "cli.flag.profile",
@@ -154,13 +154,13 @@
     },
     {
       "id": "settings.config_files_overlay",
-      "file": "packages/coding-agent/src/config/settings.ts",
-      "contains": "const configFiles = process.env.PI_CONFIG_FILES?.split(path.delimiter).filter(Boolean) ?? [];"
+      "file": "packages/coding-agent/src/config/config-overlays.ts",
+      "contains": "const env = process.env.PI_CONFIG_FILES?.split(path.delimiter).filter(Boolean) ?? [];"
     },
     {
       "id": "settings.layer_order",
       "file": "packages/coding-agent/src/config/settings.ts",
-      "contains": "let merged = this.#deepMerge(this.#deepMerge({}, layers.global), projectLayerForMerge(layers.project));\n\t\tmerged = this.#deepMerge(merged, layers.configOverlay);"
+      "contains": "let merged = this.#deepMerge(this.#deepMerge({}, layers.global), projectLayerForMerge(layers.project), {\n\t\t\tarrays: \"layer\",\n\t\t});\n\t\tmerged = this.#deepMerge(merged, layers.configOverlay, { arrays: \"layer\" });"
     }
   ]
 }

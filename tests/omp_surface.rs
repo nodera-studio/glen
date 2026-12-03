@@ -346,7 +346,7 @@ fn surface_against_fake_omp() {
     for (env, protocol) in [(vec![], 1), (vec![("FAKE_OMP_V2", "1")], 2)] {
         let home = tempfile::tempdir().unwrap();
         let seen = assert_surface(&fake_omp_bin(), home.path(), &env, false);
-        assert_eq!(seen.version, "18.14.0");
+        assert_eq!(seen.version, "19.4.2");
         assert_eq!(seen.protocol, protocol, "{env:?}");
         assert!(seen.models >= 1);
     }

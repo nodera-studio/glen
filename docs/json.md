@@ -1043,11 +1043,11 @@ Read-only diagnostic. W4 rows are advisory and cannot turn success into failure.
       "bin": "/work/glen/tests/fixtures/bin/fake-omp",
       "capabilities": null,
       "supported": {
-        "max_tested": "18.16.0",
+        "max_tested": "19.4.2",
         "min": "18.14.0"
       },
-      "tested_version": "18.14.0",
-      "version": "18.14.0"
+      "tested_version": "19.4.2",
+      "version": "19.4.2"
     },
     "paths": {
       "agent_dir": "/tmp/glen-example/agent",
@@ -1507,10 +1507,10 @@ On Linux a Codex marker hides omp's session lease, so a sandboxed refusal to res
           "bin": null,
           "capabilities": null,
           "supported": {
-            "max_tested": "18.16.0",
+            "max_tested": "19.4.2",
             "min": "18.14.0"
           },
-          "tested_version": "18.14.0",
+          "tested_version": "19.4.2",
           "version": null
         },
         "paths": {

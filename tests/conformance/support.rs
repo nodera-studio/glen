@@ -22,7 +22,8 @@ use crate::flake::{Capture, scaled};
 /// builds other tests' executables while the suite runs.
 pub use crate::flake::glen as glen_bin;
 pub const PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const TESTED_OMP: &str = "18.14.0";
+pub const TESTED_OMP: &str = "19.4.2";
+pub const FIXTURE_OMP: &str = "18.14.0";
 
 /// Shared public-command order, including session controls and watch.
 pub const VISIBLE: [&str; 20] = [

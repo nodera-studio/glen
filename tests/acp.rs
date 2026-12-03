@@ -154,7 +154,7 @@ fn ac_v2_302_303_new_session_turn_rebuilds_the_last_message() {
     );
     assert_eq!(d["transport"], "acp");
     assert_eq!(d["protocol_version"], 1);
-    assert_eq!(d["agent"], json!({"name":"omp","version":"18.14.0"}));
+    assert_eq!(d["agent"], json!({"name":"omp","version":"19.4.2"}));
     assert_eq!(d["permission"], "deny");
     // Only the last message group: "Hello " (m1) is not part of it.
     assert_eq!(d["assistant_text"], "reply: ping pong");

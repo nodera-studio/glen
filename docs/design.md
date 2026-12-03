@@ -1,6 +1,6 @@
 # glen v0.2.0 design
 
-Status: v0.2.0 design, written in v0.2 W0 on top of the v0.1.0 design (released as v0.1.0 and v0.1.1). Supported omp range: **18.14.0 to 18.16.0** (tested **18.14.0**, declared in `src/omp/compat.json`, §A19).
+Status: v0.2.0 design, written in v0.2 W0 on top of the v0.1.0 design (released as v0.1.0 and v0.1.1). Supported omp range: **18.14.0 to 19.4.2** (tested **19.4.2**, declared in `src/omp/compat.json`, §A19).
 
 glen uses three channels: a read-only disk reader discovers sessions and reads transcripts; an RPC driver runs omp in a detached worker for each job; a bundled omp extension routes requests into live sessions and carries replies back. The channels share a single CLI and versioned output contract.
 
